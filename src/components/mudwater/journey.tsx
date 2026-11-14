@@ -177,15 +177,19 @@ export function Journey({
   return (
     <section className="mw-journey" id="play" aria-label="Steps to play">
       <div className="mw-journey-head">
-        <h2>Four steps to the last move</h2>
-        <p>One account, one wallet, no entry fee.</p>
+        <h2>Connect a wallet and play</h2>
+        <p>A wallet is enough · signing in with X is optional</p>
       </div>
 
       <ol className="mw-steps-live">
         <li className={`mw-step is-${state(signedIn, true, 1)}`}>
           <span className="mw-step-n">{signedIn ? "✓" : "01"}</span>
           <div className="mw-step-body">
-            <p className="mw-step-title">Sign in with X</p>
+            <p className="mw-step-title">Sign in with X · optional</p>
+            <p className="mw-step-hint">
+              Playing only needs a wallet. Signing in lets us reach you if you win,
+              and unlocks the holder badge.
+            </p>
             {signedIn ? (
               <p className="mw-step-done">
                 @{player?.handle}
@@ -223,7 +227,7 @@ export function Journey({
         <li className={`mw-step is-${state(bound, signedIn, 2)}`}>
           <span className="mw-step-n">{bound ? "✓" : "02"}</span>
           <div className="mw-step-body">
-            <p className="mw-step-title">Bind a wallet</p>
+            <p className="mw-step-title">Bind a wallet · optional</p>
             {bound ? (
               <>
                 <p className="mw-step-done">{short(player?.wallet ?? "")}</p>
@@ -281,7 +285,7 @@ export function Journey({
         <li className={`mw-step is-${state(shared, bound, 3)}`}>
           <span className="mw-step-n">{shared ? "✓" : "03"}</span>
           <div className="mw-step-body">
-            <p className="mw-step-title">Share a post</p>
+            <p className="mw-step-title">Share a post · optional</p>
             {shared ? (
               <p className="mw-step-done">Posted</p>
             ) : (

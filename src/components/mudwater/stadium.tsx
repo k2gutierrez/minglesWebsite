@@ -1,9 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useAccount, useWaitForTransactionReceipt, useWriteContract } from "wagmi";
+import {
+  useAccount,
+  useReadContract,
+  useWaitForTransactionReceipt,
+  useWriteContract,
+} from "wagmi";
 import { getSupabase } from "@/lib/supabase";
-import { ARENA, gameAbi } from "@/lib/mudwater/abi";
+import { ARENA, erc721BalanceAbi, gameAbi } from "@/lib/mudwater/abi";
 import type { ArenaPlayerState, GameState } from "@/lib/mudwater/types";
 import { Journey } from "./journey";
 import { CELL_FIELD, RADIUS, SIDE, SIZE } from "./barrel-art";
@@ -158,6 +163,16 @@ export function Stadium({
   const [revealing, setRevealing] = useState(false);
 
   const { address, connector } = useAccount();
+
+  // Without an X account there is no session server side, so the holder check is
+  // done straight from the browser against the same NFT the contract reads.
+  const { data: localBalance } = useReadContract({
+    address: remote?.collection as `0x${string}` | undefined,
+    abi: erc721BalanceAbi,
+    functionName: "balanceOf",
+    args: address ? [address] : undefined,
+    query: { enabled: Boolean(remote?.collection && address) },
+  });
   const { writeContractAsync, data: hash } = useWriteContract();
   const { isSuccess, isLoading: confirming } = useWaitForTransactionReceipt({ hash });
 
@@ -374,6 +389,10 @@ export function Stadium({
 
   const total = useMemo(() => shown.reduce((s, a) => s + a.total, 0), [shown]);
   const gateOn = Boolean(remote?.collection);
+  const localHolder =
+    gateOn && address && localBalance !== undefined
+      ? localBalance > 0n
+      : null;
   const notOpen = Boolean(remote?.startAt && now < remote.startAt);
   const closed = remaining !== null && remaining <= 0;
   const isOwner = Boolean(
@@ -559,9 +578,12 @@ export function Stadium({
           {shown.map((arena) => {
             const own: ArenaPlayerState | null =
               arena.id === "holders" ? (player?.holders ?? null) : (player?.open ?? null);
-            const gated = arena.id === "holders" && player?.isHolder === false;
+            const holderStatus = player?.isHolder ?? localHolder;
+            const gated = arena.id === "holders" && holderStatus === false;
+            // Playing is a wallet thing, not an account thing: the contract only
+            // asks who is sending, so a connected wallet is enough.
             const canPlay =
-              verified && !gated && Boolean(remote?.configured) && !notOpen;
+              Boolean(address) && !gated && Boolean(remote?.configured) && !notOpen;
             const cooldownLeft = own?.entered
               ? Math.max(0, own.lastAction + COOLDOWN - now)
               : 0;
@@ -627,8 +649,8 @@ export function Stadium({
                     <>The barrels open when the clock reaches zero. Get ready.</>
                   ) : gated ? (
                     <>This arena is for Mingles holders. Your wallet holds none.</>
-                  ) : !verified ? (
-                    <>Finish the steps above to start playing.</>
+                  ) : !address ? (
+                    <>Connect a wallet above to play.</>
                   ) : cooldownLeft > 0 ? (
                     <span className="mw-cooldown">
                       <span className="mw-cooldown-clock">

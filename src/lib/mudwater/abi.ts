@@ -21,5 +21,9 @@ export const gameAbi = parseAbi([
   "function i_collection() view returns (address)",
 ]);
 
+export const erc721BalanceAbi = parseAbi([
+  "function balanceOf(address owner) view returns (uint256)",
+]);
+
 export const ARENA = { holders: 0, open: 1 } as const;
 export type ArenaName = keyof typeof ARENA;
