@@ -16,6 +16,10 @@
  *   node --env-file=.env.local scripts/mudwater-draw.mjs
  *   node --env-file=.env.local scripts/mudwater-draw.mjs --round 33619999
  *   node --env-file=.env.local scripts/mudwater-draw.mjs --contract 0x... --from-block 37000000
+ *   node --env-file=.env.local scripts/mudwater-draw.mjs --wallets
+ *
+ * With --wallets the list is the plain set of addresses, with no X accounts and
+ * no ordering, ready to hand to a raffle run elsewhere.
  *
  * Run it after the deadline. Before the deadline the answer is meaningless.
  */
@@ -150,7 +154,10 @@ for (const arena of ARENAS) {
 // The service role key is used because this runs on the operator's machine, not
 // in a browser.
 
+const walletsOnly = process.argv.includes("--wallets");
+
 async function handlesByWallet(wallets) {
+  if (walletsOnly) return new Map();
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
@@ -239,12 +246,12 @@ for (const arena of ARENAS) {
   // The contract is open: a wallet can enter without ever registering, and then
   // there is no X account to contact. The rules say such a wallet is not a
   // participant, so it is left out of the list handed to the raffle.
-  const candidates = inWinningBarrel.filter((c) =>
-    handles.has(c.wallet.toLowerCase()),
-  );
-  const skipped = inWinningBarrel.filter(
-    (c) => !handles.has(c.wallet.toLowerCase()),
-  );
+  const candidates = walletsOnly
+    ? inWinningBarrel
+    : inWinningBarrel.filter((c) => handles.has(c.wallet.toLowerCase()));
+  const skipped = walletsOnly
+    ? []
+    : inWinningBarrel.filter((c) => !handles.has(c.wallet.toLowerCase()));
 
   const order = beacon
     ? candidates
@@ -276,7 +283,9 @@ for (const arena of ARENAS) {
     const handle = handles.get(row.wallet.toLowerCase());
     row.handle = handle ?? null;
     console.log(
-      `  ${row.wallet}  ${handles.has(row.wallet.toLowerCase()) ? `@${handle}` : "(no X account on record)"}  (barrel ${row.barrel})`,
+      walletsOnly
+        ? `  ${row.wallet}`
+        : `  ${row.wallet}  ${handles.has(row.wallet.toLowerCase()) ? `@${handle}` : "(no X account on record)"}  (barrel ${row.barrel})`,
     );
   }
 
@@ -287,10 +296,14 @@ const suffix = beacon ? `round-${beacon.round}` : "list";
 const jsonFile = `mudwater-${suffix}.json`;
 writeFileSync(jsonFile, JSON.stringify(result, null, 2));
 
-const rows = ["arena,barrel,handle,wallet"];
+const rows = [walletsOnly ? "arena,barrel,wallet" : "arena,barrel,handle,wallet"];
 for (const arena of result.arenas) {
   for (const c of arena.order ?? []) {
-    rows.push(`${arena.name},${c.barrel},${c.handle ?? ""},${c.wallet}`);
+    rows.push(
+      walletsOnly
+        ? `${arena.name},${c.barrel},${c.wallet}`
+        : `${arena.name},${c.barrel},${c.handle ?? ""},${c.wallet}`,
+    );
   }
 }
 const csvFile = `mudwater-${suffix}.csv`;

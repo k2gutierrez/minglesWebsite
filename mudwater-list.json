@@ -1,6 +1,6 @@
 {
-  "contract": "0xd086Cf8Ce946892A47A57ACF512Caf96D65D1FD2",
-  "chain": 33111,
+  "contract": "0xce38f99f0adAB93Bb5CD899C42f86bCb68B40DAd",
+  "chain": 33139,
   "round": null,
   "seed": null,
   "arenas": [
@@ -9,20 +9,44 @@
       "name": "Mingles Arena",
       "sub": "Mingles Holders",
       "counts": [
-        0,
-        1,
-        0
+        8,
+        6,
+        5
       ],
       "winning": [
-        1
+        2
       ],
-      "candidates": 1,
+      "candidates": 5,
       "order": [
         {
           "position": 1,
+          "wallet": "0x64ee17941bdbd570d4c1d9c584ce6858b53e0e7a",
+          "barrel": "C",
+          "handle": null
+        },
+        {
+          "position": 2,
           "wallet": "0x051d3f8840a437ef2c43b2fa05e797db0176a0ce",
-          "barrel": "B",
-          "handle": "Memo_Chimal"
+          "barrel": "C",
+          "handle": null
+        },
+        {
+          "position": 3,
+          "wallet": "0x69452ff448f35e47500ed9436a553c8d7080786f",
+          "barrel": "C",
+          "handle": null
+        },
+        {
+          "position": 4,
+          "wallet": "0xdab490b61323846f0de3f65a93d4c07dc28422de",
+          "barrel": "C",
+          "handle": null
+        },
+        {
+          "position": 5,
+          "wallet": "0x22823d8d25ef69ecd09051ad197003ffb81cb90d",
+          "barrel": "C",
+          "handle": null
         }
       ]
     },
@@ -31,20 +55,50 @@
       "name": "ApeChain Arena",
       "sub": "Open Swamp",
       "counts": [
-        0,
-        1,
-        0
+        7,
+        10,
+        6
       ],
       "winning": [
-        1
+        2
       ],
-      "candidates": 1,
+      "candidates": 6,
       "order": [
         {
           "position": 1,
-          "wallet": "0x051d3f8840a437ef2c43b2fa05e797db0176a0ce",
-          "barrel": "B",
-          "handle": "Memo_Chimal"
+          "wallet": "0x64ee17941bdbd570d4c1d9c584ce6858b53e0e7a",
+          "barrel": "C",
+          "handle": null
+        },
+        {
+          "position": 2,
+          "wallet": "0xd54938767f1b643d3026fe575bd05ea8a6873ace",
+          "barrel": "C",
+          "handle": null
+        },
+        {
+          "position": 3,
+          "wallet": "0xfc6f3a3874c75c887df42605fa0150b9cdbca81e",
+          "barrel": "C",
+          "handle": null
+        },
+        {
+          "position": 4,
+          "wallet": "0x5bcb395c2a0afdd0049b65182fe5330a43150b19",
+          "barrel": "C",
+          "handle": null
+        },
+        {
+          "position": 5,
+          "wallet": "0x7f3eac163fc09e369091ce34583a7982c9ebdb27",
+          "barrel": "C",
+          "handle": null
+        },
+        {
+          "position": 6,
+          "wallet": "0x04007220be20d24f673275379751176273b6875c",
+          "barrel": "C",
+          "handle": null
         }
       ]
     }

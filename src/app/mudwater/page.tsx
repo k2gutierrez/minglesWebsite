@@ -184,11 +184,10 @@ export default function MudwaterPage() {
             <div>
               <h3>Who counts</h3>
               <p>
-                Only wallets registered here take part. The contract is open, so
-                a wallet can enter a barrel without ever signing in, but it has
-                no X account behind it, cannot be contacted and is skipped.
-                Posts must stay public until the prize is awarded, and a
-                rejection never rewrites the numbers from the close.
+                Any wallet that sends a transaction before the close takes part.
+                No account is needed. The winning wallets are announced publicly
+                and have 24 hours to come forward and claim, so post your entry
+                where we can find you.
               </p>
             </div>
           </div>
@@ -206,9 +205,8 @@ export default function MudwaterPage() {
             protocol fee and no wager. Eligibility, jurisdictions and full
             promotion terms apply. The Mingles Holders arena requires at least
             one eligible Mingles NFT at the moment of close. Randomness is
-            served by a public drand round published in advance. Only wallets
-            registered through this site take part: the contract is open, but a wallet
-            that entered without an X account here is skipped.
+            served by a public drand round published in advance. Any wallet that enters
+            before the close takes part; the winning wallets are announced here.
           </p>
         </section>
       </div>

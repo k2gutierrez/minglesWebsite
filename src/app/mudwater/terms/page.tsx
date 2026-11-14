@@ -71,11 +71,10 @@ export default function TermsPage() {
             account, for the duration of the Promotion;
           </li>
           <li>
-            <strong>register before the close.</strong> The game contract is open: any
-            wallet can write to it without visiting this site. A wallet that did so
-            without being linked to an X account here is not a participant, is not
-            eligible, and is skipped when the qualifying barrel is resolved. The
-            registration has to be in place before the closing time;
+            <strong>play with a wallet.</strong> No account is required. Any wallet that
+            sends a transaction to the game contract before the close is a participant,
+            whether it went through this site or not. Signing in with X here is optional
+            and only makes you easier to contact if you win;
           </li>
           <li>
             for the Mingles Arena, hold at least one Mingles NFT at the moment of each
@@ -200,12 +199,10 @@ export default function TermsPage() {
         <h2>7. Verification and disqualification</h2>
         <p>
           Candidates are reviewed by hand before any prize is delivered. The review checks
-          that the wallet is linked to an X account on this site, which is the only way a
-          wallet can be identified and contacted; that the X account is genuine and still
-          accessible; that the declared posts are still public and match what was
-          declared; that the holder requirement is met at the close for the Holders arena;
-          and that the wallet is not part of a coordinated cluster of wallets used to
-          manipulate a barrel population.
+          that the wallet is not part of a coordinated cluster of wallets used to
+          manipulate a barrel population; that the holder requirement was met at the close
+          for the Mingles arena; and, where the player signed in with X and published a
+          post, that the account is genuine and the post is still public.
         </p>
         <p>
           A candidate has <strong>24 hours</strong> from notification to respond. If a
