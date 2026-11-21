@@ -31,6 +31,7 @@ import {
 import { getSupabase } from "@/lib/supabase";
 import { Status } from "./ui";
 import { MingleLab } from "./nft-lab";
+import { TraitStudio } from "./trait-studio";
 type Revision = { at: string; content: SiteContent };
 function Field({
   label,
@@ -75,6 +76,7 @@ const tabOrder = [
   "Story",
   "Media",
   "Visuals",
+  "Traits",
   "Mingle lab",
   "Revisions",
 ] as const;
@@ -93,8 +95,10 @@ const tabHelp: Record<string, string> = {
   Media: `Upload approved images here, then pick them anywhere in the studio. PNG, JPEG or WebP, up to ${MAX_UPLOAD_MB} MB.`,
   Visuals:
     "Tequila, Art, hero shots, galleries, the lineage, Mike Lombard's context and the destination of every button. An empty field or image keeps the site exactly as it looks today.",
+  Traits:
+    "Upload or replace the PNG of any layer value. The file replaces the art of every Mingle that carries that trait.",
   "Mingle lab":
-    "Layer viewer from the old generator. Read-only: it never writes to the art bucket.",
+    "Layer viewer from the old generator: pick a Mingle, swap a layer and download the 2× PNG. Preview only.",
   Revisions:
     "Restore an earlier publication into the draft, review it, then publish.",
 };
@@ -2007,6 +2011,7 @@ export function Admin() {
           </div>
         </>
       )}
+      {tab === "Traits" && <TraitStudio />}
       {tab === "Mingle lab" && <MingleLab />}
       {tab === "Revisions" && (
         <>

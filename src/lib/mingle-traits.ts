@@ -82,12 +82,44 @@ export function sanitizeTraitName(name: string) {
   return name.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 
+/**
+ * Ruta del PNG dentro del bucket: `<capa>/<valor sin acentos>.png`.
+ * Es la misma ruta que usaba el generador viejo, así que reemplazar el archivo
+ * cambia el arte de todos los Mingles que llevan ese valor.
+ */
+export function traitStoragePath(layer: string, label: string) {
+  return `${layer}/${sanitizeTraitName(label)}.png`;
+}
+
 /** URL pública del PNG de una capa. `label` es el valor tal cual viene en metadata. */
 export function traitImageUrl(baseUrl: string, layer: string, label: string) {
   const root = baseUrl.replace(/\/+$/, "");
   return `${root}/storage/v1/object/public/${TRAITS_BUCKET}/${encodeURIComponent(layer)}/${encodeURIComponent(
     sanitizeTraitName(label),
   )}.png`;
+}
+
+/**
+ * Empareja una tanda de archivos con los valores de una capa por nombre:
+ * `Añejo.png`, `anejo.PNG` y `AÑEJO.png` caen los tres en el valor `Añejo`.
+ * Devuelve los pares y, aparte, los archivos que no corresponden a ningún valor
+ * (para poder avisar en vez de subirlos a una ruta inventada).
+ */
+export function matchTraitFiles(values: string[], fileNames: string[]) {
+  const byName = new Map<string, string>();
+  for (const value of values) {
+    const key = sanitizeTraitName(value).trim().toLowerCase();
+    if (!byName.has(key)) byName.set(key, value);
+  }
+  const matched: { value: string; file: string }[] = [];
+  const unmatched: string[] = [];
+  for (const file of fileNames) {
+    const stem = file.replace(/\.png$/i, "");
+    const value = byName.get(sanitizeTraitName(stem).trim().toLowerCase());
+    if (value) matched.push({ value, file });
+    else unmatched.push(file);
+  }
+  return { matched, unmatched };
 }
 
 /** Valores efectivos de un Mingle con los cambios de capa aplicados encima. */

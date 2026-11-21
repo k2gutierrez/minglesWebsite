@@ -3528,3 +3528,219 @@ footer {
   border-color: var(--coral);
   background: rgba(225, 81, 98, 0.1);
 }
+
+/* ---------------------------------------------------------------------------
+   Estudio de traits — admin → pestaña «Traits».
+   Subir o reemplazar el PNG de un valor de capa. El sitio es oscuro (body
+   #111112, texto ivory), así que aquí no se usan los verdes/negros del tema
+   claro: bordes `--line`, texto ivory y el coral solo para el estado activo.
+   --------------------------------------------------------------------------- */
+.traits-layers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 0;
+}
+.traits-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ivory);
+  padding: 9px 13px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.traits-chip span {
+  font-size: 9px;
+  opacity: 0.55;
+}
+.traits-chip:hover {
+  border-color: var(--coral);
+}
+.traits-chip.is-active {
+  border-color: var(--coral);
+  color: var(--coral);
+}
+.traits-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 0;
+}
+.traits-bulk,
+.traits-tool-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px dashed var(--line);
+  background: transparent;
+  color: var(--ivory);
+  padding: 10px 14px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.traits-tool-button {
+  border-style: solid;
+}
+.traits-bulk:hover,
+.traits-bulk:focus-within,
+.traits-tool-button:hover {
+  border-color: var(--coral);
+  color: var(--coral);
+}
+.traits-bulk input[type="file"] {
+  display: none;
+}
+.traits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(178px, 1fr));
+  gap: 14px;
+  margin: 22px 0 0;
+}
+.traits-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  transition: border-color 0.2s ease;
+}
+.traits-card:hover {
+  border-color: rgba(237, 237, 217, 0.45);
+}
+.traits-card.is-busy {
+  opacity: 0.72;
+}
+.traits-thumb {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #0b0b0c;
+}
+.traits-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.traits-missing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  color: rgba(237, 237, 217, 0.45);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 0 8px;
+}
+.traits-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 10, 10, 0.55);
+  color: var(--coral);
+}
+.traits-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.traits-meta h3 {
+  min-width: 0;
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.traits-badge {
+  flex: none;
+  border: 1px solid var(--line);
+  padding: 2px 6px;
+  font-size: 7.5px;
+  letter-spacing: 0.1em;
+  color: rgba(237, 237, 217, 0.5);
+  white-space: nowrap;
+}
+.traits-badge.ok {
+  border-color: rgba(122, 220, 150, 0.45);
+  color: #7adc96;
+}
+.traits-actions {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: auto;
+}
+.traits-upload {
+  position: relative;
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  color: var(--ivory);
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background 0.2s ease;
+}
+.traits-upload:hover,
+.traits-upload:focus-within {
+  border-color: var(--coral);
+  color: var(--coral);
+  background: rgba(225, 81, 98, 0.08);
+}
+.traits-upload input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.traits-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  border: 1px solid var(--line);
+  color: var(--ivory);
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.traits-open:hover {
+  border-color: var(--coral);
+  color: var(--coral);
+}

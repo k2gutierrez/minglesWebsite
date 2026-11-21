@@ -34,9 +34,8 @@ import {
  * el componente solo se monta al abrir la pestaña. Así el JSON de ~486 KB no
  * entra en la web pública ni en el bundle del admin hasta que hace falta.
  *
- * PENDIENTE (fuera de alcance): subir o reemplazar el PNG de una capa. El
- * archivo viejo escribía en el bucket `traits` de producción; eso necesita
- * políticas de Storage y revisión de arte propias, así que esto es solo lectura.
+ * Subir o reemplazar el PNG de una capa vive en la pestaña «Traits»
+ * (`trait-studio.tsx`): aquí solo se composiciona y se descarga.
  */
 
 /** Se inlinea en el bundle del cliente por el prefijo NEXT_PUBLIC_. */
@@ -265,9 +264,9 @@ export function MingleLab() {
       <p className="editor-help">
         Every Mingle is six stacked layers served from the public{" "}
         <code>traits</code> bucket. Pick one, change any layer to preview the
-        combination, and download the result as a 2× PNG. Read-only by design:
-        uploading or replacing layer art is not available here, because it needs
-        its own Storage policies and art review.
+        combination, and download the result as a 2× PNG. This tab only
+        previews: upload or replace layer art in the <strong>Traits</strong>{" "}
+        tab.
       </p>
       <p className="lab-summary">
         <Status>

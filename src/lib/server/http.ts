@@ -60,6 +60,22 @@ export async function requireUser(request: Request) {
     throw new ApiError(401, "Your session expired. Sign in again.");
   return { user: data.user, db: adminDb() };
 }
+/**
+ * Como `requireUser`, pero además exige un rol de contenido (`admin_roles`).
+ * Las escrituras de arte se firman aquí con la service role, así que este es el
+ * único punto que decide quién puede reemplazar un PNG del bucket `traits`.
+ */
+export async function requireContentAdmin(request: Request) {
+  const { user, db } = await requireUser(request);
+  const { data, error } = await db
+    .from("admin_roles")
+    .select("role")
+    .eq("user_id", user.id)
+    .maybeSingle();
+  if (error) throw new ApiError(503, "The admin roster could not be read.");
+  if (!data) throw new ApiError(403, "This account is not a content admin.");
+  return { user, db };
+}
 export async function body(request: Request) {
   if (!request.headers.get("content-type")?.startsWith("application/json"))
     throw new ApiError(415, "Send JSON content.");
