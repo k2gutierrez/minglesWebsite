@@ -3744,3 +3744,91 @@ footer {
   border-color: var(--coral);
   color: var(--coral);
 }
+
+/* ---------------------------------------------------------------------------
+   Orden de capas del laboratorio (admin → Traits / Mingle lab).
+   Lista tipo panel de capas: la de arriba primero. El valor guardado va al
+   revés (de abajo hacia arriba), que es como se pinta.
+   --------------------------------------------------------------------------- */
+.layer-order {
+  margin: 24px 0 0;
+}
+.layer-order-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.layer-order-head h3 {
+  margin: 0;
+}
+.layer-order-flag {
+  border: 1px solid var(--coral);
+  padding: 2px 8px;
+  color: var(--coral);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.layer-order-list {
+  display: grid;
+  gap: 8px;
+  max-width: 520px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.layer-order-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+}
+.layer-order-pos {
+  flex: none;
+  width: 62px;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.layer-order-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+}
+.layer-order-move {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ivory);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.layer-order-move:hover:not(:disabled) {
+  border-color: var(--coral);
+  color: var(--coral);
+}
+.layer-order-move:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.layer-order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.layer-order .message {
+  margin: 12px 0 0;
+}

@@ -3,14 +3,15 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Download, ImageOff, Loader2, RotateCcw } from "lucide-react";
 import { toPng } from "html-to-image";
 import { Status } from "./ui";
+import { LayerOrderEditor } from "./layer-order-editor";
 import {
-  LAYER_Z_INDEX,
   MINGLE_LAYERS,
   TRAITS_PAGE_SIZE,
   TRAIT_REGISTRY_URL,
   composeTraits,
   describeTraits,
   filterMingles,
+  layerZIndex,
   parseMingleRegistry,
   traitImageUrl,
   type MingleFilters,
@@ -64,6 +65,10 @@ export function MingleLab() {
   const [broken, setBroken] = useState<BrokenMap>({});
   const [downloading, setDownloading] = useState(false);
   const [message, setMessage] = useState("");
+  /** Orden de apilamiento vigente, de abajo hacia arriba. Lo edita LayerOrderEditor. */
+  const [layerOrder, setLayerOrder] = useState<MingleLayer[]>([
+    ...MINGLE_LAYERS,
+  ]);
   const previewRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -209,7 +214,7 @@ export function MingleLab() {
     }
   }
 
-  /** Las 6 capas apiladas. El `zIndex` sale del mapa del generador viejo. */
+  /** Las 6 capas apiladas. El `zIndex` sale del orden guardado (por defecto, el del generador viejo). */
   function renderLayers(
     record: MingleRecord,
     traits: MingleTraits,
@@ -222,7 +227,7 @@ export function MingleLab() {
         <img
           key={layer}
           className="lab-layer"
-          style={{ zIndex: LAYER_Z_INDEX[layer] }}
+          style={{ zIndex: layerZIndex(layerOrder, layer) }}
           src={traitImageUrl(SUPABASE_URL, layer, value)}
           alt={`${layer} layer: ${value}`}
           loading={options.lazy ? "lazy" : "eager"}
@@ -277,6 +282,8 @@ export function MingleLab() {
           layers.
         </span>
       </p>
+
+      <LayerOrderEditor onChange={setLayerOrder} />
 
       <div className="lab-layout">
         <aside className="editor-card lab-filters" aria-label="Layer filters">

@@ -47,6 +47,45 @@ export const LAYER_Z_INDEX: Record<MingleLayer, number> = {
   Cap: 50,
 };
 
+/**
+ * Orden por defecto, de abajo hacia arriba (la primera se pinta primero).
+ * Es el del generador viejo: BG al fondo, Cap arriba.
+ */
+export const DEFAULT_LAYER_ORDER: MingleLayer[] = [...MINGLE_LAYERS];
+
+/**
+ * Valida un orden de capas que viene de fuera (API, storage): las seis, cada
+ * una exactamente una vez. Devuelve `null` si no encaja, para preferir un
+ * error explícito a apilar capas de más o de menos.
+ */
+export function parseLayerOrder(value: unknown): MingleLayer[] | null {
+  if (!Array.isArray(value) || value.length !== MINGLE_LAYERS.length)
+    return null;
+  if (
+    !value.every(
+      (v) =>
+        typeof v === "string" &&
+        (MINGLE_LAYERS as readonly string[]).includes(v),
+    )
+  )
+    return null;
+  if (new Set(value).size !== MINGLE_LAYERS.length) return null;
+  return value as MingleLayer[];
+}
+
+/**
+ * z-index de una capa según el orden vigente. `order` va de abajo hacia arriba:
+ * BG en 0 y la capa de arriba en 50, igual que el mapa fijo de antes cuando el
+ * orden es el de por defecto.
+ */
+export function layerZIndex(
+  order: readonly MingleLayer[],
+  layer: MingleLayer,
+) {
+  const index = order.indexOf(layer);
+  return (index === -1 ? MINGLE_LAYERS.indexOf(layer) : index) * 10;
+}
+
 /** Bucket público de arte en Supabase Storage. */
 export const TRAITS_BUCKET = "traits";
 

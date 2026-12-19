@@ -9,6 +9,7 @@ import {
   UploadCloud,
 } from "lucide-react";
 import { Status } from "./ui";
+import { LayerOrderEditor } from "./layer-order-editor";
 import {
   MINGLE_LAYERS,
   TRAIT_REGISTRY_URL,
@@ -285,6 +286,8 @@ export function TraitStudio() {
           names are reported, never uploaded.
         </span>
       </p>
+
+      <LayerOrderEditor intro="Stacking order for the compositions generated in the Mingle lab. Top is painted last and sits above the rest; bottom is the background." />
 
       <div className="traits-layers" role="tablist" aria-label="Trait layers">
         {MINGLE_LAYERS.map((name) => {

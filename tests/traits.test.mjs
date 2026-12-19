@@ -43,3 +43,22 @@ test("Un archivo sin PNG al final también se empareja; uno repetido no rompe", 
   const twice = matchTraitFiles(["Agave"], ["Agave.png", "Agave.png"]);
   assert.equal(twice.matched.length, 2);
 });
+
+test("El orden de capas se valida: las seis, cada una una vez", async () => {
+  const { DEFAULT_LAYER_ORDER, MINGLE_LAYERS, layerZIndex, parseLayerOrder } =
+    await import("../src/lib/mingle-traits.ts");
+  assert.deepEqual(DEFAULT_LAYER_ORDER, [...MINGLE_LAYERS]);
+  const custom = [...MINGLE_LAYERS].reverse();
+  assert.deepEqual(parseLayerOrder(custom), custom);
+  assert.equal(parseLayerOrder([...MINGLE_LAYERS, "BG"]), null);
+  assert.equal(parseLayerOrder(MINGLE_LAYERS.slice(0, 5)), null);
+  assert.equal(parseLayerOrder([...MINGLE_LAYERS.slice(0, 5), "BG"]), null);
+  assert.equal(parseLayerOrder([...MINGLE_LAYERS.slice(0, 5), "Extra"]), null);
+  assert.equal(parseLayerOrder("BG"), null);
+  // Por defecto BG queda abajo (0) y Cap arriba (50), como el mapa fijo viejo.
+  assert.equal(layerZIndex(DEFAULT_LAYER_ORDER, "BG"), 0);
+  assert.equal(layerZIndex(DEFAULT_LAYER_ORDER, "Cap"), 50);
+  // Con el orden invertido, BG queda encima de todo.
+  assert.equal(layerZIndex(custom, "BG"), 50);
+  assert.equal(layerZIndex(custom, "Cap"), 0);
+});
